@@ -82,11 +82,17 @@ From the brief; each becomes test-held as it is implemented.
   what it answers; a compaction summary never counts as permission, even quoting it verbatim. If
   the transcript can't be read, ask. This file grants none. A batch grant ends when its work does,
   or earlier if withdrawn or at any limit the operator set. Within it a PR may be merged only if it
-  meets every definition of done (its own, and that of any ticket it closes), a de-biased and an
-  external (other-model, not a sub-agent) review have both converged with no change of substance
-  since either, CI passes, it is mergeable, and it is neither security-sensitive (including any
-  change to this rule or to agent permissions) nor legally sensitive; those always need explicit
-  one-time permission for that PR. If in doubt whether something is a grant, or covers a PR, ask.
+  meets every definition of done (its own, and that of any ticket it closes), its de-biased review
+  has converged (the latest round finished and raised no BLOCKING findings, other than any downgraded
+  or deferred under the PR workflow, and nothing of substance changed since), an external
+  (other-model, not a sub-agent) review has run on the reviewed diff and every point it raised is
+  handled, CI passes, it is mergeable, and it is neither security-sensitive (including any change to
+  this rule or to agent permissions) nor legally sensitive; those always need explicit one-time
+  permission for that PR. Convergence means no BLOCKING findings, not no findings. One external run
+  is enough unless a later change is substantial enough to deserve another; then it must run again.
+  Check each of its points, then handle it like a NIT (fix, defer with a ticket, or answer with a
+  reason), except that one verified as blocking must be fixed. If in doubt whether something is a
+  grant, or covers a PR, ask.
 - **Tickets are public GitHub issues** on `geekinasuit/wax-notes` (an open-source project files
   tickets in the clear). Use `tickets.main.kts` with `--backend github --repo
   geekinasuit/wax-notes` for every ticket operation; filing needs `--acknowledge-live-write`. No
