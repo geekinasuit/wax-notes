@@ -1,1 +1,10 @@
+load("@rules_kotlin//kotlin:core.bzl", "define_kt_toolchain")
+
 # Marks the workspace root as a Bazel package. Targets live in shared/<module> and bazel/.
+
+# Compose's inline functions are built for Java 11, so they can't be inlined into older bytecode,
+# and 1.8 is rules_kotlin's default.
+define_kt_toolchain(
+    name = "kotlin_toolchain",
+    jvm_target = "17",
+)

@@ -22,7 +22,7 @@ roadmap=build strategy, milestones, decision register(D-n), open questions(O-n),
 
 §BUILD
 Bazel bzlmod only(no WORKSPACE, no Gradle); `bazel test //...`=green gate, locally+CI(.github/workflows/ci.yml)
-declare EVERY shared module w/ kmp_module(bazel/kmp/kmp.bzl)→library + 1 target running every test class in commonTest(any file name; fails if none) + guard scanning commonMain for platform references
+declare EVERY shared module w/ kmp_module(bazel/kmp/kmp.bzl) | kmp_compose_module(compose.bzl; uses Compose)→library + 1 target running every test class in commonTest(any file name; fails if none) + guard scanning commonMain for platform references
 KMP discipline(roadmap "Build strategy"):
   shared code: shared/<module>/src/commonMain/kotlin; tests src/commonTest/kotlin
   commonMain uses no java.*|javax.*|android.* API, incl. implicit java.lang(System, Thread)

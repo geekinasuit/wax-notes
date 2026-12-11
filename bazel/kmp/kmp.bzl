@@ -25,7 +25,13 @@ def module_sources(name, on_error = fail):
         test = native.glob([_TEST + "**/*.kt"], allow_empty = False),
     )
 
-def kmp_module(name, deps = [], test_deps = [], visibility = ["//visibility:public"]):
+def kmp_module(
+        name,
+        deps = [],
+        plugins = [],
+        test_deps = [],
+        test_jvm_flags = [],
+        visibility = ["//visibility:public"]):
     """A shared module compiled for the JVM from its commonMain sources only.
 
     A BUILD file in or below src fails the build: it would make the files under it invisible here,
@@ -43,13 +49,16 @@ def kmp_module(name, deps = [], test_deps = [], visibility = ["//visibility:publ
       name: the library's name.
       deps: library dependencies. Each must also publish Kotlin Multiplatform artifacts with iOS,
           which nothing here checks.
+      plugins: Kotlin compiler plugins, for the sources and the tests.
       test_deps: extra dependencies of the commonTest sources.
+      test_jvm_flags: flags for the JVM that runs the tests.
       visibility: the library's visibility.
     """
     srcs = module_sources(name)
 
     kt_jvm_library(
         name = name,
+        plugins = plugins,
         srcs = srcs.main,
         visibility = visibility,
         deps = deps,
@@ -58,6 +67,7 @@ def kmp_module(name, deps = [], test_deps = [], visibility = ["//visibility:publ
     kt_jvm_library(
         name = name + "_common_test_lib",
         testonly = True,
+        plugins = plugins,
         srcs = srcs.test,
         visibility = ["//visibility:private"],
         deps = [
@@ -73,6 +83,7 @@ def kmp_module(name, deps = [], test_deps = [], visibility = ["//visibility:publ
         env = {
             "KMP_COMMON_TEST_JAR": "%s/%s_common_test_lib.jar" % (native.package_name(), name),
         },
+        jvm_flags = test_jvm_flags,
         test_class = "com.geekinasuit.waxnotes.build.CommonTests",
         runtime_deps = [
             ":%s_common_test_lib" % name,

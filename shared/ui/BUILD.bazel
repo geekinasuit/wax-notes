@@ -1,0 +1,7 @@
+load("//bazel/kmp:compose.bzl", "kmp_compose_module")
+
+# The Compose UI, shared by every platform.
+kmp_compose_module(
+    name = "ui",
+    deps = ["//shared/model"],
+)
