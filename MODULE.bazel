@@ -6,6 +6,9 @@ module(
 # Same Bazel and rules_kotlin pins as geekinasuit/cribkeeper. The roadmap (D-12) records why this
 # line rather than vellum's.
 bazel_dep(name = "rules_kotlin", version = "2.4.20")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_android", version = "0.7.2")
+bazel_dep(name = "rules_android_ndk", version = "0.1.5")
 bazel_dep(name = "rules_jvm_external", version = "6.10")
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
@@ -60,7 +63,124 @@ maven.install(
         "https://repo1.maven.org/maven2",
     ],
 )
-use_repo(maven, "maven", "maven_desktop")
+
+# The Android app's dependencies: Jetpack Compose, the same 1.12 line as the desktop build above, and
+# the Activity that hosts it.
+maven.install(
+    name = "maven_android",
+    aar_import_bzl_label = "@rules_android//rules:rules.bzl",
+    # androidx modules demand exact versions of their siblings, and Coursier gives up when two demands
+    # disagree, so version_conflict_policy forces the versions here. "pinned" hides downgrades: when
+    # changing a version, list every module of its family, each at no less than any dependent asks.
+    # Most are Kotlin Multiplatform, so they come twice: the module, and its Android or JVM build.
+    artifacts = [
+        "androidx.activity:activity:1.13.0",
+        "androidx.activity:activity-compose:1.13.0",
+        "androidx.activity:activity-ktx:1.13.0",
+        "androidx.collection:collection:1.5.0",
+        "androidx.collection:collection-jvm:1.5.0",
+        "androidx.collection:collection-ktx:1.5.0",
+        "androidx.compose.animation:animation:1.12.1",
+        "androidx.compose.animation:animation-android:1.12.1",
+        "androidx.compose.animation:animation-core:1.12.1",
+        "androidx.compose.animation:animation-core-android:1.12.1",
+        "androidx.compose.foundation:foundation:1.12.1",
+        "androidx.compose.foundation:foundation-android:1.12.1",
+        "androidx.compose.foundation:foundation-layout:1.12.1",
+        "androidx.compose.foundation:foundation-layout-android:1.12.1",
+        # Versioned apart from the rest, and from the desktop build's: 1.4.0 here matches 1.9.0 there.
+        "androidx.compose.material3:material3:1.4.0",
+        "androidx.compose.material3:material3-android:1.4.0",
+        "androidx.compose.runtime:runtime:1.12.1",
+        "androidx.compose.runtime:runtime-android:1.12.1",
+        "androidx.compose.runtime:runtime-annotation:1.12.1",
+        "androidx.compose.runtime:runtime-annotation-android:1.12.1",
+        "androidx.compose.runtime:runtime-retain:1.12.1",
+        "androidx.compose.runtime:runtime-retain-android:1.12.1",
+        "androidx.compose.runtime:runtime-saveable:1.12.1",
+        "androidx.compose.runtime:runtime-saveable-android:1.12.1",
+        "androidx.compose.ui:ui:1.12.1",
+        "androidx.compose.ui:ui-android:1.12.1",
+        "androidx.compose.ui:ui-geometry:1.12.1",
+        "androidx.compose.ui:ui-geometry-android:1.12.1",
+        "androidx.compose.ui:ui-graphics:1.12.1",
+        "androidx.compose.ui:ui-graphics-android:1.12.1",
+        "androidx.compose.ui:ui-text:1.12.1",
+        "androidx.compose.ui:ui-text-android:1.12.1",
+        "androidx.compose.ui:ui-unit:1.12.1",
+        "androidx.compose.ui:ui-unit-android:1.12.1",
+        "androidx.compose.ui:ui-util:1.12.1",
+        "androidx.compose.ui:ui-util-android:1.12.1",
+        "androidx.core:core:1.18.0",
+        "androidx.core:core-ktx:1.18.0",
+        "androidx.lifecycle:lifecycle-common:2.9.4",
+        "androidx.lifecycle:lifecycle-common-java8:2.9.4",
+        "androidx.lifecycle:lifecycle-common-jvm:2.9.4",
+        "androidx.lifecycle:lifecycle-process:2.9.4",
+        "androidx.lifecycle:lifecycle-runtime:2.9.4",
+        "androidx.lifecycle:lifecycle-runtime-android:2.9.4",
+        "androidx.lifecycle:lifecycle-runtime-compose:2.9.4",
+        "androidx.lifecycle:lifecycle-runtime-compose-android:2.9.4",
+        "androidx.lifecycle:lifecycle-runtime-ktx:2.9.4",
+        "androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.4",
+        "androidx.lifecycle:lifecycle-viewmodel:2.9.4",
+        "androidx.lifecycle:lifecycle-viewmodel-android:2.9.4",
+        "androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4",
+        "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.4",
+        "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.4",
+        "androidx.savedstate:savedstate:1.3.2",
+        "androidx.savedstate:savedstate-android:1.3.2",
+        "androidx.savedstate:savedstate-compose:1.3.2",
+        "androidx.savedstate:savedstate-compose-android:1.3.2",
+        "androidx.savedstate:savedstate-ktx:1.3.2",
+    ],
+    # rules_kotlin supplies the Kotlin standard library.
+    excluded_artifacts = [
+        "org.jetbrains.kotlin:kotlin-stdlib",
+        "org.jetbrains.kotlin:kotlin-stdlib-common",
+    ],
+    repositories = [
+        "https://maven.google.com",
+        "https://maven-central.storage-download.googleapis.com/maven2",
+        "https://repo1.maven.org/maven2",
+    ],
+    # Regenerate with `REPIN=1 bazel run @maven_android//:pin`.
+    lock_file = "//:maven_android_install.json",
+    use_starlark_android_rules = True,
+    version_conflict_policy = "pinned",
+)
+
+# rules_android #467: on Bazel 9 its own Maven repositories must pin this protobuf version.
+[
+    maven.install(
+        name = name,
+        artifacts = [
+            "com.google.protobuf:protobuf-java:4.34.0",
+            "com.google.protobuf:protobuf-java-util:4.34.0",
+        ],
+        known_contributing_modules = ["rules_android"],
+        repositories = [
+            "https://maven.google.com",
+            "https://repo1.maven.org/maven2",
+        ],
+    )
+    for name in ["android_ide_common_30_1_3", "rules_android_maven"]
+]
+
+use_repo(maven, "maven", "maven_android", "maven_desktop")
+
+# The Android SDK and NDK, read from $ANDROID_HOME and $ANDROID_NDK_HOME. Only --config=android
+# (.bazelrc) registers them, so nothing else needs them. android_binary wants the NDK's C toolchain
+# even with no C code to link.
+android_sdk = use_extension(
+    "@rules_android//rules/android_sdk_repository:rule.bzl",
+    "android_sdk_repository_extension",
+)
+use_repo(android_sdk, "androidsdk")
+
+android_ndk = use_extension("@rules_android_ndk//:extension.bzl", "android_ndk_repository_extension")
+android_ndk.configure(api_level = 26)
+use_repo(android_ndk, "androidndk")
 
 # The JVM version Kotlin compiles to.
 register_toolchains("//:kotlin_toolchain")
