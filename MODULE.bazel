@@ -14,6 +14,9 @@ maven.install(
         # The runner kotlin.test binds to on the JVM. kotlin.test itself comes from rules_kotlin, so
         # it always matches the compiler.
         "junit:junit:4.13.2",
+        # Compose's compiler plugin. Its version must be that of the Kotlin compiler, which comes
+        # from rules_kotlin.
+        "org.jetbrains.kotlin:kotlin-compose-compiler-plugin-embeddable:2.4.20",
     ],
     # Resolved versions and checksums. After changing artifacts, regenerate it with
     # `REPIN=1 bazel run @maven//:pin`.
@@ -24,4 +27,40 @@ maven.install(
         "https://repo1.maven.org/maven2",
     ],
 )
-use_repo(maven, "maven")
+
+# Compose for the JVM: the desktop build of the shared UI, and its tests. Apart from @maven, so that
+# neither's dependencies change the versions the other gets.
+maven.install(
+    name = "maven_desktop",
+    artifacts = [
+        "org.jetbrains.compose.foundation:foundation-desktop:1.12.2",
+        "org.jetbrains.compose.foundation:foundation-layout-desktop:1.12.2",
+        # Versioned apart from the rest. The last stable release before 1.13.0.
+        "org.jetbrains.compose.material3:material3-desktop:1.9.0",
+        "org.jetbrains.compose.runtime:runtime-desktop:1.12.2",
+        "org.jetbrains.compose.runtime:runtime-saveable-desktop:1.12.2",
+        "org.jetbrains.compose.ui:ui-desktop:1.12.2",
+        "org.jetbrains.compose.ui:ui-test-desktop:1.12.2",
+        "org.jetbrains.compose.ui:ui-text-desktop:1.12.2",
+        "org.jetbrains.compose.ui:ui-unit-desktop:1.12.2",
+        # The version ui-desktop's POM names.
+        "org.jetbrains.skiko:skiko-awt-runtime-linux-x64:0.150.2",
+        "org.jetbrains.skiko:skiko-awt-runtime-macos-arm64:0.150.2",
+    ],
+    # rules_kotlin supplies the Kotlin standard library.
+    excluded_artifacts = [
+        "org.jetbrains.kotlin:kotlin-stdlib",
+        "org.jetbrains.kotlin:kotlin-stdlib-common",
+    ],
+    # Regenerate with `REPIN=1 bazel run @maven_desktop//:pin`.
+    lock_file = "//:maven_desktop_install.json",
+    repositories = [
+        "https://maven.google.com",
+        "https://maven-central.storage-download.googleapis.com/maven2",
+        "https://repo1.maven.org/maven2",
+    ],
+)
+use_repo(maven, "maven", "maven_desktop")
+
+# The JVM version Kotlin compiles to.
+register_toolchains("//:kotlin_toolchain")

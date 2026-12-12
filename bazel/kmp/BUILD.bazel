@@ -1,4 +1,14 @@
+load("@rules_kotlin//kotlin:core.bzl", "kt_compiler_plugin")
 load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_library", "kt_jvm_test")
+
+# Compiles Compose UI, for kmp_compose_module (compose.bzl).
+kt_compiler_plugin(
+    name = "compose_plugin",
+    id = "androidx.compose.compiler.plugins.kotlin",
+    target_embedded_compiler = True,
+    visibility = ["//shared:__subpackages__"],
+    deps = ["@maven//:org_jetbrains_kotlin_kotlin_compose_compiler_plugin_embeddable"],
+)
 
 # The commonMain guard, run against each shared module by kmp_module (kmp.bzl).
 kt_jvm_library(
