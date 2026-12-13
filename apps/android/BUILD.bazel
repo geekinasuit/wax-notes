@@ -1,0 +1,27 @@
+load("@rules_android//rules:rules.bzl", "android_binary")
+load("@rules_kotlin//kotlin:android.bzl", "kt_android_library")
+
+# The Android app. Manual, so that builds without --config=android need no Android SDK. Build it with
+#   bazel build --config=android //apps/android:app
+android_binary(
+    name = "app",
+    manifest = "AndroidManifest.xml",
+    resource_files = glob(["res/**"]),
+    tags = ["manual"],
+    deps = [":main"],
+)
+
+kt_android_library(
+    name = "main",
+    srcs = glob(["src/main/kotlin/**/*.kt"]),
+    custom_package = "com.geekinasuit.waxnotes.android",
+    plugins = ["//bazel/kmp:compose_plugin"],
+    tags = ["manual"],
+    deps = [
+        "//shared/model",
+        "//shared/ui:ui_android",
+        "@maven_android//:androidx_activity_activity",
+        "@maven_android//:androidx_activity_activity_compose",
+        "@maven_android//:androidx_compose_runtime_runtime",
+    ],
+)

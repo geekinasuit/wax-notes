@@ -1,0 +1,17 @@
+# The Android ABIs the app runs on, to build for with --config=android (.bazelrc). The names are
+# Android's own: an APK's lib/<abi>/ directory takes the platform's name.
+platform(
+    name = "arm64-v8a",
+    constraint_values = [
+        "@platforms//cpu:arm64",
+        "@platforms//os:android",
+    ],
+)
+
+platform(
+    name = "x86_64",
+    constraint_values = [
+        "@platforms//cpu:x86_64",
+        "@platforms//os:android",
+    ],
+)
