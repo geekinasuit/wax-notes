@@ -4,5 +4,19 @@ common --tool_java_runtime_version=remotejdk_21
 
 test --test_output=errors
 
+# The Android app, which needs an Android SDK and NDK: set ANDROID_HOME and ANDROID_NDK_HOME. Nothing
+# else does.
+#   bazel build --config=android //apps/android:app
+build:android --android_platforms=//platform/android:arm64-v8a,//platform/android:x86_64
+build:android --extra_toolchains=@androidndk//:all
+build:android --extra_toolchains=@rules_android//toolchains/android:android_default_toolchain
+build:android --extra_toolchains=@rules_android//toolchains/android_sdk:android_sdk_tools
+build:android --extra_toolchains=@androidsdk//:sdk-toolchain
+build:android --extra_toolchains=@androidsdk//:all
+# rules_android builds its tools from source that uses Java records. The app's own Java matches
+# Kotlin's jvm_target (//:kotlin_toolchain).
+build:android --tool_java_language_version=17
+build:android --java_language_version=17
+
 # Per-user local overrides (gitignored). An absent file is fine.
 try-import %workspace%/user.bazelrc
