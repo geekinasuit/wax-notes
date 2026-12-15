@@ -24,12 +24,30 @@ maven.install(
     # Resolved versions and checksums. After changing artifacts, regenerate it with
     # `REPIN=1 bazel run @maven//:pin`.
     lock_file = "//:maven_install.json",
-    # Google's mirror of Maven Central first; Central itself rate-limits bursty resolves.
+    # Google's mirror of Maven Central first; Central itself rate-limits bursty resolves. androidx
+    # is only on Google's Maven.
     repositories = [
         "https://maven-central.storage-download.googleapis.com/maven2",
         "https://repo1.maven.org/maven2",
+        "https://maven.google.com",
     ],
 )
+
+# SQLite for shared/storage on the JVM: the interfaces, and the driver with SQLite built in, which
+# its tests use. Its Android build is in @maven_android. rules_kotlin supplies the Kotlin standard
+# library.
+[
+    maven.artifact(
+        artifact = artifact,
+        exclusions = ["org.jetbrains.kotlin:kotlin-stdlib"],
+        group = "androidx.sqlite",
+        version = "2.7.1",
+    )
+    for artifact in [
+        "sqlite-bundled-jvm",
+        "sqlite-jvm",
+    ]
+]
 
 # Compose for the JVM: the desktop build of the shared UI, and its tests. Apart from @maven, so that
 # neither's dependencies change the versions the other gets.
@@ -133,6 +151,10 @@ maven.install(
         "androidx.savedstate:savedstate-compose:1.3.2",
         "androidx.savedstate:savedstate-compose-android:1.3.2",
         "androidx.savedstate:savedstate-ktx:1.3.2",
+        "androidx.sqlite:sqlite:2.7.1",
+        "androidx.sqlite:sqlite-android:2.7.1",
+        "androidx.sqlite:sqlite-bundled:2.7.1",
+        "androidx.sqlite:sqlite-bundled-android:2.7.1",
     ],
     # rules_kotlin supplies the Kotlin standard library.
     excluded_artifacts = [
