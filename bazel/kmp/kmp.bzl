@@ -1,5 +1,6 @@
 """Bazel macro for a KMP-disciplined shared module."""
 
+load("@rules_kotlin//kotlin:android.bzl", "kt_android_library")
 load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_library", "kt_jvm_test")
 
 _MAIN = "src/commonMain/kotlin/"
@@ -28,6 +29,7 @@ def module_sources(name, on_error = fail):
 def kmp_module(
         name,
         deps = [],
+        android_deps = None,
         plugins = [],
         test_deps = [],
         test_jvm_flags = [],
@@ -44,11 +46,15 @@ def kmp_module(
       <name>                      the library
       <name>_common_test          runs every test class in commonTest; fails if there is none
       <name>_common_main_guard    fails if commonMain references the JVM or Android platform
+      <name>_android              with android_deps only: the same sources compiled for Android
 
     Args:
       name: the library's name.
       deps: library dependencies. Each must also publish Kotlin Multiplatform artifacts with iOS,
           which nothing here checks.
+      android_deps: if given, every dependency of <name>_android. Give it when a dependency's
+          Android build differs from its JVM build: an APK can't hold both, as their classes clash.
+          List the others too.
       plugins: Kotlin compiler plugins, for the sources and the tests.
       test_deps: extra dependencies of the commonTest sources.
       test_jvm_flags: flags for the JVM that runs the tests.
@@ -101,3 +107,15 @@ def kmp_module(
         test_class = "com.geekinasuit.waxnotes.build.CommonMainGuardTest",
         runtime_deps = ["//bazel/kmp:guard"],
     )
+
+    if android_deps != None:
+        kt_android_library(
+            name = name + "_android",
+            srcs = srcs.main,
+            custom_package = "com.geekinasuit.waxnotes." + name,
+            plugins = plugins,
+            # Only for --config=android builds, so that others need no Android SDK.
+            tags = ["manual"],
+            visibility = visibility,
+            deps = android_deps,
+        )
