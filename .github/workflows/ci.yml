@@ -41,8 +41,9 @@ jobs:
           disk-cache: ${{ github.workflow }}-android
           repository-cache: true
 
+      # Shared modules' Android builds too, until the app uses them.
       - name: Build
-        run: bazel build --config=android //apps/android:app
+        run: bazel build --config=android //apps/android:app //shared/storage:storage_android
 
       - name: Check that backup is off
         run: .github/scripts/check-backup-off.sh bazel-bin/apps/android/app.apk

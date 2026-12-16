@@ -1,7 +1,6 @@
 """Bazel macro for a KMP-disciplined shared module with Compose UI."""
 
-load("@rules_kotlin//kotlin:android.bzl", "kt_android_library")
-load(":kmp.bzl", "kmp_module", "module_sources")
+load(":kmp.bzl", "kmp_module")
 
 # JetBrains' desktop build of Compose Multiplatform's common API.
 _COMPOSE = [
@@ -48,6 +47,7 @@ def kmp_compose_module(name, deps = [], test_deps = [], visibility = ["//visibil
     """
     kmp_module(
         name = name,
+        android_deps = _COMPOSE_ANDROID + deps,
         plugins = ["//bazel/kmp:compose_plugin"],
         test_jvm_flags = [
             "-Djava.awt.headless=true",
@@ -58,15 +58,4 @@ def kmp_compose_module(name, deps = [], test_deps = [], visibility = ["//visibil
         test_deps = _COMPOSE_TEST + test_deps,
         visibility = visibility,
         deps = _COMPOSE + deps,
-    )
-
-    kt_android_library(
-        name = name + "_android",
-        srcs = module_sources(name).main,
-        custom_package = "com.geekinasuit.waxnotes." + name,
-        plugins = ["//bazel/kmp:compose_plugin"],
-        # Only for --config=android builds, so that others need no Android SDK.
-        tags = ["manual"],
-        visibility = visibility,
-        deps = _COMPOSE_ANDROID + deps,
     )

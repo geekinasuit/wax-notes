@@ -59,6 +59,10 @@
     "androidx.savedstate:savedstate-compose": 1383040414,
     "androidx.savedstate:savedstate-compose-android": -672376512,
     "androidx.savedstate:savedstate-ktx": 1567894075,
+    "androidx.sqlite:sqlite": -343142495,
+    "androidx.sqlite:sqlite-android": -2123835581,
+    "androidx.sqlite:sqlite-bundled": -325713802,
+    "androidx.sqlite:sqlite-bundled-android": -294444264,
     "org.jetbrains.kotlin:kotlin-stdlib": -84985713,
     "org.jetbrains.kotlin:kotlin-stdlib-common": -1463499135,
     "repositories": -285431144
@@ -143,6 +147,12 @@
     "androidx.savedstate:savedstate-compose:aar": 1642569713,
     "androidx.savedstate:savedstate-ktx:aar": 493329787,
     "androidx.savedstate:savedstate:aar": 822786478,
+    "androidx.sqlite:sqlite-android:aar": -231253010,
+    "androidx.sqlite:sqlite-bundled-android:aar": -80097752,
+    "androidx.sqlite:sqlite-bundled:aar": -542541914,
+    "androidx.sqlite:sqlite-framework-android:aar": 715347880,
+    "androidx.sqlite:sqlite-framework:aar": 1138264346,
+    "androidx.sqlite:sqlite:aar": -763926171,
     "androidx.startup:startup-runtime:aar": -1542158120,
     "androidx.tracing:tracing:aar": -873275606,
     "androidx.versionedparcelable:versionedparcelable:aar": -1541205927,
@@ -632,6 +642,42 @@
         "jar": "85ea36f18a33c4acf6ed62747a1b4cbef191f218121ab37a51175d82c5be89ad"
       },
       "version": "1.3.2"
+    },
+    "androidx.sqlite:sqlite-android:aar": {
+      "shasums": {
+        "jar": "1f4c8887570a1cca255fd263ddb29a34c77eee64ada1cf8062de6aa23bf649b6"
+      },
+      "version": "2.7.1"
+    },
+    "androidx.sqlite:sqlite-bundled-android:aar": {
+      "shasums": {
+        "jar": "b5e01f31b0cc42b01a9f12836bfb6ee745b389e5be53a0813acfe12b445788a1"
+      },
+      "version": "2.7.1"
+    },
+    "androidx.sqlite:sqlite-bundled:aar": {
+      "shasums": {
+        "jar": "e523ebaaf67c1f20a237b7b1bffc8b88d67bd88c3c7df8c09e1c3d64ab3158e9"
+      },
+      "version": "2.7.1"
+    },
+    "androidx.sqlite:sqlite-framework-android:aar": {
+      "shasums": {
+        "jar": "18ccafddeae782ee2dbf763190bc7b9ce8f46e95f2b9b88de16924019a4c1a5f"
+      },
+      "version": "2.7.1"
+    },
+    "androidx.sqlite:sqlite-framework:aar": {
+      "shasums": {
+        "jar": "2ee94f32a637effbe3532419298ec681e4fe0774d5d96fa3d2402a7f59071291"
+      },
+      "version": "2.7.1"
+    },
+    "androidx.sqlite:sqlite:aar": {
+      "shasums": {
+        "jar": "2dadc048dd87a0d3d15809c85f5bee32f597a4ccbb0ec88e287bea46336f3bb8"
+      },
+      "version": "2.7.1"
     },
     "androidx.startup:startup-runtime:aar": {
       "shasums": {
@@ -1222,6 +1268,30 @@
       "org.jetbrains.kotlinx:kotlinx-coroutines-core",
       "org.jetbrains.kotlinx:kotlinx-serialization-core"
     ],
+    "androidx.sqlite:sqlite-android:aar": [
+      "androidx.annotation:annotation-jvm"
+    ],
+    "androidx.sqlite:sqlite-bundled-android:aar": [
+      "androidx.sqlite:sqlite-android:aar"
+    ],
+    "androidx.sqlite:sqlite-bundled:aar": [
+      "androidx.sqlite:sqlite-bundled-android:aar",
+      "androidx.sqlite:sqlite-framework:aar",
+      "androidx.sqlite:sqlite:aar"
+    ],
+    "androidx.sqlite:sqlite-framework-android:aar": [
+      "androidx.annotation:annotation-jvm",
+      "androidx.sqlite:sqlite-android:aar"
+    ],
+    "androidx.sqlite:sqlite-framework:aar": [
+      "androidx.annotation:annotation",
+      "androidx.sqlite:sqlite-framework-android:aar",
+      "androidx.sqlite:sqlite:aar"
+    ],
+    "androidx.sqlite:sqlite:aar": [
+      "androidx.annotation:annotation",
+      "androidx.sqlite:sqlite-android:aar"
+    ],
     "androidx.startup:startup-runtime:aar": [
       "androidx.annotation:annotation",
       "androidx.tracing:tracing:aar"
@@ -1407,6 +1477,12 @@
       "androidx.savedstate:savedstate-compose:aar",
       "androidx.savedstate:savedstate-ktx:aar",
       "androidx.savedstate:savedstate:aar",
+      "androidx.sqlite:sqlite-android:aar",
+      "androidx.sqlite:sqlite-bundled-android:aar",
+      "androidx.sqlite:sqlite-bundled:aar",
+      "androidx.sqlite:sqlite-framework-android:aar",
+      "androidx.sqlite:sqlite-framework:aar",
+      "androidx.sqlite:sqlite:aar",
       "androidx.startup:startup-runtime:aar",
       "androidx.tracing:tracing:aar",
       "androidx.versionedparcelable:versionedparcelable:aar",
@@ -1502,6 +1578,12 @@
       "androidx.savedstate:savedstate-compose:aar",
       "androidx.savedstate:savedstate-ktx:aar",
       "androidx.savedstate:savedstate:aar",
+      "androidx.sqlite:sqlite-android:aar",
+      "androidx.sqlite:sqlite-bundled-android:aar",
+      "androidx.sqlite:sqlite-bundled:aar",
+      "androidx.sqlite:sqlite-framework-android:aar",
+      "androidx.sqlite:sqlite-framework:aar",
+      "androidx.sqlite:sqlite:aar",
       "androidx.startup:startup-runtime:aar",
       "androidx.tracing:tracing:aar",
       "androidx.versionedparcelable:versionedparcelable:aar",
@@ -1597,6 +1679,12 @@
       "androidx.savedstate:savedstate-compose:aar",
       "androidx.savedstate:savedstate-ktx:aar",
       "androidx.savedstate:savedstate:aar",
+      "androidx.sqlite:sqlite-android:aar",
+      "androidx.sqlite:sqlite-bundled-android:aar",
+      "androidx.sqlite:sqlite-bundled:aar",
+      "androidx.sqlite:sqlite-framework-android:aar",
+      "androidx.sqlite:sqlite-framework:aar",
+      "androidx.sqlite:sqlite:aar",
       "androidx.startup:startup-runtime:aar",
       "androidx.tracing:tracing:aar",
       "androidx.versionedparcelable:versionedparcelable:aar",
