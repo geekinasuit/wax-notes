@@ -1,0 +1,18 @@
+load("//bazel/kmp:kmp.bzl", "kmp_module")
+
+# Where notes are kept on the device: the storage port and its SQLite implementation. The app picks
+# the SQLite driver.
+kmp_module(
+    name = "storage",
+    android_deps = [
+        "//shared/model",
+        "@maven_android//:androidx_sqlite_sqlite",
+    ],
+    test_deps = ["@maven//:androidx_sqlite_sqlite_bundled_jvm"],
+    # Where the bundled driver unpacks its native library.
+    test_jvm_flags = ["-Djava.io.tmpdir=$TEST_TMPDIR"],
+    deps = [
+        "//shared/model",
+        "@maven//:androidx_sqlite_sqlite_jvm",
+    ],
+)
